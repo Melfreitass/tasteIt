@@ -6,7 +6,8 @@ export default function App() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <View style={styles.home}>
+        <View style={styles.divNav}>
+          <View style={styles.navegar}>
           <MaterialIcons name="home-filled" size={24} color="black" />
         </View>
 
@@ -17,9 +18,11 @@ export default function App() {
 
         <View style={styles.navegar}>
           <MaterialIcons name="search" size={24} color="black" />
-          <Text style={styles.textoHeader}>Pesquisar outros</Text>
+          <Text style={styles.textoHeader}>Pesquisar</Text>
         </View>
-        <View style={styles.logo}>
+        </View>
+  
+        <View style={styles.navegar}>
           <Image 
           source={require("./assets/logo.png")}
           style={{width: 120, height: 120}}>
@@ -41,17 +44,24 @@ const styles = StyleSheet.create({
   },
   header: {
     flexDirection: "row",
-    justifyContent: "center",
+    justifyContent: "space-between",
     marginTop: 50,
     width: "100%",
-    height: "auto",
-    gap: 30
+    height: 60,
+    gap: 12,
+    padding: 15,
+  },
+  divNav: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 18, 
   },
   navegar: {
     flexDirection: "row",
     alignItems: "center",
   },
   textoHeader: {
-    color: "#733C41"
-  }
+    color: "#733C41",
+    fontSize: 15
+  },
 });
