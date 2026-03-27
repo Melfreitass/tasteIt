@@ -43,7 +43,12 @@ export default function App() {
                     }}
                 />
             </View>
-
+            <View style={styles.ingredientes}>
+                <View style={styles.botaoAdicionarIngrediente} title="Adicionar Ingrediente">
+                    <MaterialIcons name="add" size={30} color="white" />
+                    <Text style={styles.textoAdd}>Adicionar Ingrediente</Text>
+                </View>
+            </View>
             <StatusBar style="auto" />
         </View>
     );
@@ -79,7 +84,6 @@ const styles = StyleSheet.create({
     },
     containerReceita: {
         margin: 20,
-        justifyContent: 'flex-start',
     },
     receita: {
         width: 170,
@@ -94,4 +98,24 @@ const styles = StyleSheet.create({
         color: '#733C41',
         fontSize: 15,
     },
+    ingredientes: {
+        alignItems: 'center',
+    },
+    botaoAdicionarIngrediente: {
+        width: 'auto',
+        height: 40,
+        backgroundColor: '#BA636B',
+        borderRadius: 10,
+        alignItems: 'center',
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: 5,
+        paddingLeft: 10,
+        paddingRight: 15
+    },
+    textoAdd: {
+        fontSize: 13,
+        color: 'white',
+
+    }
 });
