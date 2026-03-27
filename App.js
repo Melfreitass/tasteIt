@@ -48,6 +48,16 @@ export default function App() {
                     <MaterialIcons name="add" size={30} color="white" />
                     <Text style={styles.textoAdd}>Adicionar Ingrediente</Text>
                 </View>
+                <View style={styles.cardIngredientes}>
+                    <Text style={styles.textoIngrediente}>1 xícara e meia (chá) de açúcar</Text>
+                    <MaterialIcons name="delete-sweep" size={24} color="black" />
+                </View>
+                <View style={styles.cardIngredientes}>
+                    <Text style={styles.textoIngrediente}>
+                        1 colher (sopa) de essência de baunilha
+                    </Text>
+                    <MaterialIcons name="delete-sweep" size={24} color="black" />
+                </View>
             </View>
             <StatusBar style="auto" />
         </View>
@@ -111,11 +121,28 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         gap: 5,
         paddingLeft: 10,
-        paddingRight: 15
+        paddingRight: 15,
+        marginBottom: 20,
     },
     textoAdd: {
-        fontSize: 13,
+        fontSize: 15,
         color: 'white',
-
-    }
+    },
+    cardIngredientes: {
+        flex: 1,
+        flexWrap: 'wrap',
+        width: '80%',
+        height: 'auto',
+        flexDirection: 'row',
+        marginBottom: 15,
+        backgroundColor: '#E9D9C2',
+        padding: 10,
+        borderRadius: 10,
+        alignItems: 'center',
+        justifyContent: 'space-between'
+    },
+    textoIngrediente: {
+        fontSize: 12,
+        color: 'black',
+    },
 });
