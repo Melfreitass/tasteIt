@@ -100,7 +100,7 @@ export default function App() {
 
                     {listaIngredientes.map((item) => (
                         <View key={item.id} style={styles.cardIngredientes}>
-                            <Text style={[styles.textoIngrediente, {flex: 1}]}>{item.texto}</Text>
+                            <Text style={[styles.textoIngrediente, { flex: 1 }]}>{item.texto}</Text>
 
                             <TouchableOpacity onPress={() => removerIngrediente(item.id)}>
                                 <MaterialIcons name="delete-sweep" size={32} color="black" />
@@ -184,7 +184,6 @@ const styles = StyleSheet.create({
     },
     cardIngredientes: {
         width: '90%',
-        height: 'auto',
         flexDirection: 'row',
         marginBottom: 15,
         backgroundColor: '#E9D9C2',
@@ -196,8 +195,10 @@ const styles = StyleSheet.create({
     },
     textoIngrediente: {
         flex: 1,
+        flexWrap: 'wrap',
         fontSize: 17,
         color: 'black',
+        marginRight: 10,
     },
     inputContainer: {
         width: '80%',
