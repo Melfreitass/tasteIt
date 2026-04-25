@@ -77,7 +77,7 @@ export default function App() {
                         }}
                     />
                 </View>
-                <View style={styles.ingredientes}>
+                <View style={[styles.ingredientes, { width: '100%', alignItems: 'center' }]}>
                     <TouchableOpacity
                         style={styles.botaoAdicionarIngrediente}
                         onPress={adicionarIngrediente}
@@ -100,9 +100,11 @@ export default function App() {
 
                     {listaIngredientes.map((item) => (
                         <View key={item.id} style={styles.cardIngredientes}>
-                            <Text style={[styles.textoIngrediente, { flex: 1 }]}>{item.texto}</Text>
+                            <Text style={styles.textoIngrediente}>{item.texto}</Text>
 
-                            <TouchableOpacity onPress={() => removerIngrediente(item.id)}>
+                            <TouchableOpacity
+                                style={{ flexShrink: 0 }}
+                                onPress={() => removerIngrediente(item.id)}>
                                 <MaterialIcons name="delete-sweep" size={32} color="black" />
                             </TouchableOpacity>
                         </View>
@@ -165,7 +167,7 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
     },
     ingredientes: {
-        alignItems: 'center',
+        width: '100%',
     },
     botaoAdicionarIngrediente: {
         width: '70%',
@@ -195,10 +197,9 @@ const styles = StyleSheet.create({
     },
     textoIngrediente: {
         flex: 1,
-        flexWrap: 'wrap',
         fontSize: 17,
         color: 'black',
-        marginRight: 10,
+        maxWidth: '85%',
     },
     inputContainer: {
         width: '80%',
